@@ -1,0 +1,407 @@
+/* Paleta de Cores: Verde Oliva, Verde Folha e Marrom Escuro */
+/* Cores: Verde Principal (Destaque), Verde Claro (Fundo), Marrom Escuro (Texto), Marrom Quente (Ações) */
+:root {
+    --verde-principal: #4C7C54;
+    --verde-claro: #E6EDE6;
+    --marrom-escuro: #4A403A;
+    --marrom-quente: #B38867;
+    --cor-fundo-claro: #FFFFFF;
+}
+
+/* --- Reset e Tipografia Base --- */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--verde-claro); 
+    color: var(--marrom-escuro);
+    line-height: 1.7; 
+    font-size: 16px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* Títulos */
+h1, h2, h3, h4 {
+    color: var(--verde-principal);
+    font-weight: 700;
+    margin-top: 0;
+}
+
+h2 {
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+/* --- Cabeçalho (Header) e Navegação (Nav) --- */
+
+header {
+    background-color: var(--verde-principal);
+    color: var(--cor-fundo-claro);
+    text-align: center;
+    padding: 30px 20px 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.header-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--marrom-quente); 
+    margin-bottom: 15px;
+}
+
+header h1 {
+    margin: 0 0 5px 0;
+    font-weight: 600;
+    color: var(--cor-fundo-claro);
+}
+
+header p {
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+/* Navegação */
+nav {
+    background-color: var(--marrom-escuro);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    max-width: 1200px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+nav a {
+    display: block;
+    padding: 15px 20px;
+    text-decoration: none;
+    color: var(--verde-claro);
+    font-weight: 500;
+    transition: background-color 0.3s;
+}
+
+nav a:hover, nav a:focus {
+    background-color: var(--marrom-quente);
+    color: var(--cor-fundo-claro);
+}
+
+/* --- Layout Principal (Posts + Sidebar) --- */
+
+.intro-section, .dicas-section, .sobre-section {
+    padding: 40px 0;
+}
+
+.banner {
+    background-color: var(--marrom-quente);
+    color: var(--cor-fundo-claro);
+    text-align: center;
+    padding: 30px 20px;
+    margin: 30px 0;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.banner h2 {
+    color: var(--cor-fundo-claro);
+    margin: 0;
+    font-style: italic;
+    font-weight: 500;
+}
+
+/* Estrutura Grid para Posts e Sidebar */
+.main-content-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 300px; 
+    gap: 35px;
+    padding-top: 40px;
+    max-width: 1200px; 
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* Seção de Posts (Conteúdo Principal) */
+.posts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px;
+}
+
+.posts h3 {
+    grid-column: 1 / -1; 
+    border-bottom: 2px solid var(--marrom-quente);
+    padding-bottom: 10px;
+}
+
+/* Cartão de Post Individual (Usa figure/figcaption) */
+.post-card {
+    background-color: var(--cor-fundo-claro);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); 
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.post-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+}
+
+.project-media figcaption {
+    padding: 15px;
+}
+
+.project-media h4 {
+    color: var(--marrom-escuro);
+    font-size: 1.15em;
+    margin-bottom: 5px;
+}
+
+.youtube-embed {
+    width: 100%;
+}
+
+/* Links estilizados como Botão (Chamada para Ação) */
+.button-link {
+    display: inline-block;
+    background-color: var(--marrom-quente);
+    color: var(--cor-fundo-claro);
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-weight: 600;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+}
+
+.button-link:hover {
+    background-color: var(--verde-principal);
+}
+
+/* --- Sidebar --- */
+
+.sidebar {
+    padding: 0;
+}
+
+.card-sidebar {
+    background-color: var(--cor-fundo-claro);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.card-sidebar h4 {
+    border-bottom: 2px solid var(--verde-claro);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    color: var(--marrom-escuro);
+}
+
+.card-sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.card-sidebar ul a {
+    color: var(--marrom-escuro);
+    text-decoration: none;
+    display: block;
+    padding: 5px 0;
+    transition: color 0.2s, padding-left 0.2s;
+}
+
+.card-sidebar ul a:hover {
+    color: var(--marrom-quente);
+    padding-left: 5px;
+}
+
+/* --- Seção Dicas --- */
+
+.dicas-section .container {
+    max-width: 1000px;
+}
+
+.dicas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.dica-card {
+    background-color: var(--cor-fundo-claro);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    border-top: 3px solid var(--verde-principal);
+}
+
+.dica-card h3 {
+    font-size: 1.2em;
+    color: var(--marrom-escuro);
+}
+
+/* --- Formulário de Contato (ID #contato-form) --- */
+
+#contato-form {
+    background-color: var(--cor-fundo-claro);
+    padding: 40px 0;
+    border-top: 1px solid var(--verde-claro);
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: 20px auto 0;
+    padding: 30px;
+    background-color: var(--verde-claro); 
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    color: var(--marrom-escuro);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group select,
+.form-group textarea {
+    border: 1px solid var(--marrom-quente);
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box; 
+    border-radius: 4px;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--verde-principal); 
+    outline: none;
+    box-shadow: 0 0 5px rgba(76, 124, 84, 0.3);
+}
+
+.submit-button {
+    background-color: var(--verde-principal); 
+    color: var(--cor-fundo-claro);
+    padding: 12px 25px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 600;
+    transition: background-color 0.3s;
+    width: 100%;
+}
+
+.submit-button:hover {
+    background-color: var(--marrom-quente);
+}
+
+/* --- Rodapé (Footer) e Botão Voltar ao Topo --- */
+
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    background-color: var(--marrom-escuro); 
+    color: var(--verde-claro);
+    font-size: 0.9em;
+}
+
+footer address {
+    margin-bottom: 10px;
+    font-style: normal;
+}
+
+footer a {
+    color: var(--marrom-quente);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* Botão Voltar ao Topo */
+#backToTopBtn {
+    display: none;
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 99;
+    border: none;
+    outline: none;
+    background-color: var(--marrom-quente);
+    color: var(--cor-fundo-claro);
+    cursor: pointer;
+    padding: 15px;
+    border-radius: 50%;
+    font-size: 18px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.3s;
+}
+
+#backToTopBtn:hover {
+    background-color: var(--verde-principal);
+}
+
+/* --- Responsividade --- */
+
+@media (max-width: 992px) {
+    .main-content-wrapper {
+        /* Coluna única em tablets/celulares */
+        grid-template-columns: 1fr;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    
+    .posts {
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    nav ul {
+        flex-direction: column;
+        gap: 0;
+    }
+    nav a {
+        padding: 10px 0;
+        text-align: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .posts {
+        grid-template-columns: 1fr;
+    }
+
+    .dicas-grid {
+        grid-template-columns: 1fr;
+    }
+}
